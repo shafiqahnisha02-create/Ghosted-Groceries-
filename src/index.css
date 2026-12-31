@@ -1,0 +1,390 @@
+@import "tailwindcss";
+
+:root {
+  --bg-void: #040708;
+  --bg-teal-deep: #07181b;
+  --bg-teal-mid: #0d2a2f;
+  --frost-light: #cfe7ea;
+  --maggi-yellow: #ffd100;
+  --maggi-yellow-warm: #ffbe00;
+  --maggi-red: #e21a22;
+  --maggi-red-dark: #b31218;
+  --font-display: "Bebas Neue", Helvetica, sans-serif;
+  --font-body: Helvetica, "Helvetica Neue", Arial, sans-serif;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    background-color: var(--bg-void);
+    color: #f4f7f7;
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    overscroll-behavior: none;
+    overflow-x: hidden;
+  }
+
+  button,
+  input,
+  textarea,
+  select {
+    font-family: inherit;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+  letter-spacing: 0.04em;
+}
+
+.font-body {
+  font-family: var(--font-body);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Radar sweep rotation */
+@keyframes radar-sweep {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-radar-sweep {
+  animation: radar-sweep 2.8s linear infinite;
+}
+
+/* Cold mist horizontal drift */
+@keyframes mist-drift {
+  0% {
+    transform: translate3d(-6%, 0, 0) scale(1.06);
+    opacity: 0.34;
+  }
+  50% {
+    transform: translate3d(5%, -2%, 0) scale(1.1);
+    opacity: 0.5;
+  }
+  100% {
+    transform: translate3d(-6%, 0, 0) scale(1.06);
+    opacity: 0.34;
+  }
+}
+
+.animate-mist-drift {
+  animation: mist-drift 18s ease-in-out infinite;
+}
+
+@keyframes mist-drift-slow {
+  0% {
+    transform: translate3d(6%, 0, 0) scale(1.12);
+    opacity: 0.2;
+  }
+  50% {
+    transform: translate3d(-4%, 2%, 0) scale(1.04);
+    opacity: 0.38;
+  }
+  100% {
+    transform: translate3d(6%, 0, 0) scale(1.12);
+    opacity: 0.2;
+  }
+}
+
+.animate-mist-drift-slow {
+  animation: mist-drift-slow 26s ease-in-out infinite;
+}
+
+/* Floating dust particles */
+@keyframes dust-float {
+  0% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.55;
+  }
+  80% {
+    opacity: 0.35;
+  }
+  100% {
+    transform: translate3d(18px, -72px, 0);
+    opacity: 0;
+  }
+}
+
+.animate-dust {
+  animation: dust-float var(--dust-duration, 10s) linear infinite;
+  animation-delay: var(--dust-delay, 0s);
+}
+
+/* Fresh character breathing and gentle bounce */
+@keyframes fresh-breathe {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1, 1);
+  }
+  50% {
+    transform: translate3d(0, -6px, 0) scale(1.025, 0.985);
+  }
+}
+
+.animate-fresh-idle {
+  animation: fresh-breathe 2.6s ease-in-out infinite;
+}
+
+@keyframes fresh-blink {
+  0%,
+  92%,
+  100% {
+    transform: scaleY(0);
+  }
+  95%,
+  97% {
+    transform: scaleY(1);
+  }
+}
+
+.animate-fresh-blink {
+  transform-origin: center top;
+  animation: fresh-blink 4.2s ease-in-out infinite;
+}
+
+/* Rotten character unnatural eerie twitch */
+@keyframes rotten-twitch {
+  0%,
+  84%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(-2deg) scale(1);
+  }
+  86% {
+    transform: translate3d(-4px, 2px, 0) rotate(3deg) scale(1.02, 0.96);
+  }
+  88% {
+    transform: translate3d(3px, -3px, 0) rotate(-5deg) scale(0.97, 1.03);
+  }
+  91% {
+    transform: translate3d(-2px, 1px, 0) rotate(1deg) scale(1);
+  }
+  95% {
+    transform: translate3d(0, 3px, 0) rotate(-3.5deg) scale(1.01, 0.98);
+  }
+}
+
+.animate-rotten-idle {
+  animation: rotten-twitch 3.4s ease-in-out infinite;
+}
+
+/* Screen interference / scanline flicker */
+@keyframes scanline-shift {
+  0% {
+    transform: translate3d(0, -100%, 0);
+  }
+  100% {
+    transform: translate3d(0, 100vh, 0);
+  }
+}
+
+.animate-scanline {
+  animation: scanline-shift 6.5s linear infinite;
+}
+
+@keyframes glitch-flash {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0);
+  }
+  12% {
+    opacity: 0.95;
+    transform: translate3d(-8px, 2px, 0);
+  }
+  26% {
+    opacity: 0.7;
+    transform: translate3d(10px, -4px, 0);
+  }
+  42% {
+    opacity: 0.9;
+    transform: translate3d(-5px, 3px, 0);
+  }
+  65% {
+    opacity: 0.45;
+    transform: translate3d(4px, -2px, 0);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-glitch-flash {
+  animation: glitch-flash 0.65s steps(2, end) forwards;
+}
+
+/* Flying vegetable rescue toast */
+@keyframes score-pop {
+  0% {
+    opacity: 0;
+    transform: translate3d(-50%, 10px, 0) scale(0.82);
+  }
+  18% {
+    opacity: 1;
+    transform: translate3d(-50%, -8px, 0) scale(1.06);
+  }
+  80% {
+    opacity: 1;
+    transform: translate3d(-50%, -26px, 0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(-50%, -44px, 0) scale(0.95);
+  }
+}
+
+.animate-score-pop {
+  animation: score-pop 1.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes fly-to-slot {
+  0% {
+    opacity: 1;
+    transform: translate3d(var(--fly-start-x), var(--fly-start-y), 0) scale(1);
+  }
+  100% {
+    opacity: 0.15;
+    transform: translate3d(var(--fly-end-x), var(--fly-end-y), 0) scale(0.22);
+  }
+}
+
+.animate-fly-to-slot {
+  animation: fly-to-slot 0.68s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes bracket-breathe {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.72;
+  }
+  50% {
+    transform: scale(1.035);
+    opacity: 0.96;
+  }
+}
+
+.animate-bracket-breathe {
+  animation: bracket-breathe 2.4s ease-in-out infinite;
+}
+
+@keyframes finale-rise {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 26px, 0) scale(0.92);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.animate-finale-rise {
+  animation: finale-rise 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes victory-hop {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(-1.5deg);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0) rotate(1.5deg);
+  }
+}
+
+.animate-victory-hop {
+  animation: victory-hop 2s ease-in-out infinite;
+}
+
+@keyframes rescue-burst {
+  0% {
+    opacity: 0.95;
+    transform: translate(-50%, -50%) scale(0.35);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(2.35);
+  }
+}
+
+.animate-rescue-burst {
+  animation: rescue-burst 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes screen-shake {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  20% {
+    transform: translate3d(-8px, 4px, 0);
+  }
+  40% {
+    transform: translate3d(8px, -5px, 0);
+  }
+  60% {
+    transform: translate3d(-6px, -3px, 0);
+  }
+  80% {
+    transform: translate3d(5px, 4px, 0);
+  }
+}
+
+.animate-screen-shake {
+  animation: screen-shake 0.38s ease-out;
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  .animate-radar-sweep,
+  .animate-mist-drift,
+  .animate-mist-drift-slow,
+  .animate-dust,
+  .animate-fresh-idle,
+  .animate-fresh-blink,
+  .animate-rotten-idle,
+  .animate-scanline,
+  .animate-bracket-breathe,
+  .animate-victory-hop {
+    animation: none !important;
+  }
+}
+
+/* Safe-area padding utilities */
+.safe-top {
+  padding-top: max(12px, env(safe-area-inset-top));
+}
+
+.safe-bottom {
+  padding-bottom: max(14px, env(safe-area-inset-bottom));
+}
+
+/* Subtle condensation grain overlay */
+.condensation-edge {
+  background:
+    radial-gradient(ellipse 90% 70% at 50% 45%, transparent 52%, rgba(4, 15, 18, 0.72) 88%, rgba(2, 6, 8, 0.94) 100%),
+    radial-gradient(circle at 8% 12%, rgba(207, 231, 234, 0.14) 0%, transparent 24%),
+    radial-gradient(circle at 92% 16%, rgba(207, 231, 234, 0.12) 0%, transparent 22%),
+    radial-gradient(circle at 12% 88%, rgba(207, 231, 234, 0.1) 0%, transparent 26%),
+    radial-gradient(circle at 88% 84%, rgba(207, 231, 234, 0.12) 0%, transparent 24%);
+}
+
+.night-vision-grade {
+  background: radial-gradient(circle at 50% 50%, rgba(16, 62, 66, 0.12) 0%, rgba(3, 12, 14, 0.45) 100%);
+}

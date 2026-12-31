@@ -1,0 +1,6 @@
+{
+  "name": "CARI KAMI",
+  "description": "WebAR ghost-detector treasure hunt for the MAGGI Cukup Rasa Ghosted Groceries campaign. Find the four fresh vegetables hiding among the forgotten ones.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
